@@ -43,7 +43,7 @@ grow_vertical = 2
 [node name="ThrottleMeterR" type="Sprite2D" parent="ThrottleContainer" unique_id=16904737]
 position = Vector2(130, 0)
 rotation = -3.14159
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.09, 0.1)
 texture = ExtResource("4_6fi6k")
 
 [node name="ThrottleMeterL" type="Sprite2D" parent="ThrottleContainer" unique_id=1758829024]
@@ -56,33 +56,62 @@ position = Vector2(-110, 115)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("5_uo2fv")
 
-[node name="AltSpeedContainer" type="HBoxContainer" parent="." unique_id=1005361410]
+[node name="AltSpeedContainer" type="Control" parent="." unique_id=1005361410]
 modulate = Color(0.184314, 0.968627, 0.156863, 1)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -20.0
-offset_right = 32.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 300
 
-[node name="Alt" type="Label" parent="AltSpeedContainer" unique_id=1156455965]
-custom_minimum_size = Vector2(48, 0)
+[node name="AltReadout" type="VBoxContainer" parent="AltSpeedContainer" unique_id=866922395]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 56.0
+theme_override_constants/separation = 0
+
+[node name="AltTitle" type="Label" parent="AltSpeedContainer/AltReadout" unique_id=120336032]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "ALT"
+horizontal_alignment = 2
+
+[node name="Alt" type="Label" parent="AltSpeedContainer/AltReadout" unique_id=1156455965]
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "10000"
+horizontal_alignment = 2
 
-[node name="Speed" type="Label" parent="AltSpeedContainer" unique_id=409211116]
-custom_minimum_size = Vector2(48, 0)
+[node name="SpeedReadout" type="VBoxContainer" parent="AltSpeedContainer" unique_id=1763611937]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 56.0
+theme_override_constants/separation = 0
+
+[node name="SpeedTitle" type="Label" parent="AltSpeedContainer/SpeedReadout" unique_id=490737580]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "SPD"
+
+[node name="Speed" type="Label" parent="AltSpeedContainer/SpeedReadout" unique_id=409211116]
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "1000"
 
+[node name="HeadingLabel" type="Label" parent="." unique_id=886401317]
+modulate = Color(0.184314, 0.968627, 0.156863, 1)
+layout_mode = 0
+offset_right = 568.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 18
+text = "HDG 000°"
+horizontal_alignment = 1
+
 [node name="Auto_Throttle_Cont" type="HBoxContainer" parent="." unique_id=535313488]
+visible = false
 modulate = Color(0.184314, 0.968627, 0.156863, 1)
 layout_mode = 1
 anchors_preset = -1
@@ -103,6 +132,7 @@ layout_mode = 2
 text = "AT"
 
 [node name="Gear_Cont" type="HBoxContainer" parent="." unique_id=1864045866]
+visible = false
 modulate = Color(0.184314, 0.968627, 0.156863, 1)
 layout_mode = 1
 anchors_preset = -1

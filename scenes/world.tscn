@@ -46,6 +46,7 @@ transform = Transform3D(1, 0, 0, 0, 0.97617954, -0.21696433, 0, 0.21696433, 0.97
 gear_down = false
 dragBack = 120.0
 dragFlaps = 1.5
+dragGearDown = 3.5
 deflectionRate = Vector3(2, 5, 5)
 turnSpeed = Vector3(2.5, 1.5, 5)
 turnRate = Vector3(5, 3, 10)

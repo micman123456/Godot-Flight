@@ -17,6 +17,9 @@ var elevator_range: int = 35
 var ailerons_center = 90
 var ailerons_range: int = 25
 
+var rudder_range: int = 30
+var rudder_center: int = 0
+
 # F-15 and Components
 @onready var LeftElevator = $LeftElevator
 @onready var RightElevator = $RightElevator
@@ -100,7 +103,8 @@ func _ready():
 
 func _process(delta: float) -> void:
 	if aircraft:
-		update_control_input(aircraft.aircraft_input)
+		updateControlSurfaces(delta,aircraft.aircraft_input)
+		#update_control_input(aircraft.aircraft_input)
 		handle_engine_audio()
 		handle_engine_animation()
 
@@ -109,20 +113,44 @@ func _process(delta: float) -> void:
 		MoveFlaps(delta)
 	if AirbrakeMoving:
 		MoveAirbrake(delta)
-	if LeftElevatorMoving && RightElevatorMoving:
-		MoveLeftElevator(delta)
-		MoveRightElevator(delta)
-	else:
-		setElevatorPosition(90)
-	if RudderMoving:
-		MoveRudder(delta)
-	else:
-		setRudderPosition(0)
-	if L_AileronsMoving && R_AileronsMoving:
-		MoveLeftAileron(delta)
-		MoveRightAileron(delta)
-	else:
-		resetRoll()
+	#if LeftElevatorMoving && RightElevatorMoving:
+		#MoveLeftElevator(delta)
+		#MoveRightElevator(delta)
+	#else:
+		#setElevatorPosition(90)
+	#if RudderMoving:
+		#MoveRudder(delta)
+	#else:
+		#setRudderPosition(0)
+	#if L_AileronsMoving && R_AileronsMoving:
+		#MoveLeftAileron(delta)
+		#MoveRightAileron(delta)
+	#else:
+		#resetRoll()
+
+func updateControlSurfaces(delta: float, input: Vector3):
+	var target = Vector3(
+		elevator_center + elevator_range*-input.x,
+		rudder_center + rudder_range*input.y,
+		ailerons_range*-input.z
+		)
+	#Stablators 
+	LeftElevator.rotation_degrees.x = lerp(LeftElevator.rotation_degrees.x, target.x, l_elevator_speed * delta)
+	#LeftElevator.rotation_degrees.x = target.x
+	RightElevator.rotation_degrees.x = lerp(RightElevator.rotation_degrees.x, target.x, l_elevator_speed * delta)
+	#RightElevator.rotation_degrees.x = target.x
+	
+	# Rudders
+	LeftRudder.rotation_degrees.y = lerp(LeftRudder.rotation_degrees.y, target.y, rudder_speed * delta)
+	#LeftRudder.rotation_degrees.y = target.y
+	RightRudder.rotation_degrees.y = lerp(RightRudder.rotation_degrees.y, target.y, rudder_speed * delta)
+	#RightRudder.rotation_degrees.y = target.y
+	
+	# Ailerons
+	LeftAileron.rotation_degrees.x = lerp(LeftAileron.rotation_degrees.x, ailerons_center + target.z, L_ailerons_speed * delta)
+	#LeftAileron.rotation_degrees.x = target.z
+	RightAileron.rotation_degrees.x = lerp(RightAileron.rotation_degrees.x, ailerons_center - target.z, R_ailerons_speed * delta)
+	#RightAileron.rotation_degrees.x = -target.z
 
 
 func update_control_input(input: Vector3):

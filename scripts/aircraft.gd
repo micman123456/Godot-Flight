@@ -22,6 +22,8 @@ signal toggle_gear
 @export var dragBack : float = 0
 @export var dragFlaps: float = 0
 @export var dragAirbrake: float = 0
+@export var dragGearDown: float = 0
+
 
 
 @export var glimit : float = 8
@@ -186,6 +188,8 @@ func Thrust(current_power : float):
 func Calculate_Drag():
 	# drag = 1/2 * AIR_DENSITY_RHO * v2 * Cd
 	var forward_drag = dragForward
+	if gear_down:
+		forward_drag+=dragGearDown
 	if flaps_deployed:
 		forward_drag+=dragFlaps
 	if airbrake_deployed:
